@@ -1,0 +1,171 @@
+class Operacao
+{
+public:
+		/// <summary>
+		/// Cria a string para armazenamento: nome + "#" + idade
+		/// </summary>
+		/// <param name="s1"></param>
+		/// <param name="s2"></param>
+		/// <returns></returns>
+		string Concatenar(string s1, string s2)
+		{
+			//ex: "Ana" e "18" ---> devolve "Ana#18"
+			return s1 + "#" + s2;
+		}
+
+		/// <summary>
+		/// Extrai o nome ou a idade, conforme o parâmetro seja 1 ou 2
+		/// </summary>
+		/// <param name="s"></param>
+		/// <param name="parte"></param>
+		/// <returns></returns>
+		string DesConcatenar(string s, int parte)
+			//ex: se s contiver "Ana#18"; parte 1--> "Ana"     parte 2 ---> "18"
+		{	//se parte for 1: extrai o nome; se parte for 2 extrai a idade
+			//se não houver #, devolve string vazia
+			string subS;//substring
+			int p = s.find("#");//em que posição aparece o separador #?
+
+			if (p < 0)//não encontrou o separador #
+			{
+				subS = "";
+			}
+			else
+			{
+				if (parte == 1)
+				{
+					subS = s.substr(0, p); //do início até #
+				}
+				else
+				{
+					subS = s.substr(p + 1); //de a seguir a # até ao fim
+				}
+			}
+			//subS leva o nome   OU   a idade    OU   retorna vazia:
+			return subS;
+		}
+
+		/// <summary>
+		/// Extrai o nome da string que vem do ficheiro de texto
+		/// </summary>
+		/// <param name="s"></param>
+		/// <returns></returns>
+		string getNome(string s)
+			//2020-10-05, PJ
+			//se existir #, devolve a parte do nome; senão, devolve vazio
+			//ex. de string que chega:"Ana#18"
+		{
+			int p = s.find("#");//em que posição aparece o separador #?
+			if (p < 0)//não encontrou o separador #
+				return "";
+			else
+
+				return s.substr(0, p); //do início até antes de #, ou seja, "Ana"
+		}
+		
+		/// <summary>
+		/// Extrai a idade da string que vem do ficheiro de texto
+		/// </summary>
+		/// <param name="s"></param>
+		/// <returns></returns>
+		int getIdade(string s)//Ana#12\n
+			//2020-10-05, PJ
+			//se existir #, devolve a parte da idade; senão, devolve -1
+			//ex de string que chega:"Ana#18"
+			//NOTA 1: s.substr(p+1)) --> da posição seguinte a # até ao fim da string,
+			//ou seja, "18"
+			//NOTA 2: stoi () --> convert string to int; ou seja "18" --> 18
+		{
+			int p = s.find("#");//em que posição aparece o separador #?
+			if (p < 0)//não encontrou o separador #
+				return -1;
+
+			else
+				return stoi(s.substr(p + 1));
+		}
+
+		/// <summary>
+		/// Verifica se substring existe em string ("ui" existe em "Rui"? Sim...)
+		/// </summary>
+		/// <param name="s"></param>
+		/// <param name="subs"></param>
+		/// <returns></returns>
+		bool ExisteSubstring(string s, string subs)
+		{
+			//retorna true se a substring existir;
+			//falso, no caso oposto
+			if (s.find(subs) < 1000) //1000?! há que mudar isto
+			{
+				return true;
+			}
+			else
+			{
+				return false;
+			}
+		}
+};
+
+
+
+void desenha_menu()
+{
+	system("cls");
+	cout << "\n";
+	cout << "  Exercício prático - algoritmos diversos, com ficheiro de texto,\n";
+	cout << "  funcões, strings; eventualmente classe, objeto, método ...\n\n" << endl;
+	cout << "  L - Listar ficheiro                  D - Deletar ficheiro\n";
+	cout << "  N - Escrever No início (overwrite)   A - Acrescentar nome no fim \n";
+	cout << "  S - Substituir nome no ficheiro      P - Procurar nome no ficheiro\n";
+	cout << "  Z - InicialiZa ficheiro com 16 nomes C - Contar nomes no ficheiro \n";
+	cout << "  J - aJuda\n";
+	cout << "  1 - Contar ocorrência de certo nome\n";
+	cout << "  2 - Inserir novo nome no início do ficheiro\n";
+	cout << "  3 - ?                                 4 - ?\n";
+	cout << " --------------------------------------EXERCÍCIOS COM A CLASSE OPERACAO: ----\n";
+	cout << "  5 - Inicializar com 16 nomes e respetivas idades\n";
+	cout << "  6 - Contar certa substring em todas os nomes do ficheiro\n";
+	cout << "  7 - Listar nomes e as idades (idade entre parêntesis) \n";
+	cout << "  8 - Ler 2 nomes; se existirem informa qual o mais velho\n";
+	cout << "  9 - ?                                m - ?\n";
+	cout << " --------------------------------------EXERCÍCIO PARA AVALIAÇÃO FINAL: ------\n";
+	cout << "  X (exercício 1 de avaliação) \n";
+	cout << "  Y (exercício 1 de avaliação) \n";
+	cout << "  Z (exercício 1 de avaliação) \n";
+	cout << "\n";
+	cout << "  ESC - sair\n";
+}
+
+
+
+void fCasoZInicializaFicheiroCom16Nomese16Idades()
+{
+	//podíamos omitir o modo, porque out é o caso omisso
+	ofstream fp("lista.txt", ofstream::out);
+
+	fp << "Ana Rita Cunha#18" << "\n";
+	fp << "Bela Costa Silva#19" << "\n";
+	fp << "Carlos Alberto Costa#17" << "\n";
+	fp << "Carlos Serafim Ferreira#17" << "\n";
+	fp << "Daniel Bastos Gomes#19" << "\n";
+	fp << "Diogo Silva Ferraz#20" << "\n";
+	fp << "Elvira Gomes Pendes#23" << "\n";
+	fp << "Fernanda Maria Silva#16" << "\n";
+	fp << "Fernando Gomes Barros#17" << "\n";
+	fp << "Gilherme Alexandre Barros#19" << "\n";
+	fp << "Hilda Fonseca Silva#20" << "\n";
+	fp << "José Manuel Carvalho#18" << "\n";
+	fp << "José Alberto Gomes#18" << "\n";
+	fp << "Maria Silvéria Bastos#19" << "\n";
+	fp << "Anabela Bastos Torres#17" << "\n";
+	fp << "Teodoro Armando Matos#16" << "\n";
+	fp.close();
+
+	cout << "Inicializado!"; intermitencia(100);
+}
+
+
+
+
+
+
+
